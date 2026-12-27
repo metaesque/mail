@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MetaComm Multi-Channel Switchboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <body>
+    <div class="topbar">
+      <div class="brand">
+        <h1>MetaComm Switchboard</h1>
+        <span id="project-badge" class="badge">project</span>
+        <span id="adapter-badge" class="badge badge-muted">hub</span>
+      </div>
+      <div class="auth-controls">
+        <input
+          id="token-input"
+          type="password"
+          placeholder="Bearer session token"
+          autocomplete="off"
+        />
+        <button id="refresh-btn" type="button">Refresh Threads</button>
+      </div>
+    </div>
+
+    <div id="pipeline-bar" class="topbar" hidden></div>
+    <div id="status-banner" class="banner" hidden></div>
+
+    <div class="workspace-grid">
+      <aside class="sidebar">
+        <h2>Recipient Threads</h2>
+        <div id="thread-list" class="thread-list"></div>
+      </aside>
+
+      <section class="detail-pane">
+        <div id="thread-title" class="thread-title">Select a contact thread</div>
+        <div id="message-timeline" class="timeline"></div>
+
+        <div id="pending-panel" class="pending-panel"></div>
+
+        <form id="stage-form" class="composer">
+          <h3>Stage Human-Gated Outbound Reply</h3>
+          <div class="composer-row">
+            <input
+              id="reply-subject"
+              type="text"
+              placeholder="Optional subject (required for vendor_rfq)"
+            />
+            <select id="reply-channel">
+              <option value="">Preferred channel</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="signal">Signal</option>
+              <option value="telegram">Telegram</option>
+              <option value="discord">Discord</option>
+              <option value="sms">SMS</option>
+              <option value="email">Email</option>
+            </select>
+          </div>
+          <textarea
+            id="reply-body"
+            rows="4"
+            placeholder="Write OPSEC-verified reply draft..."
+          ></textarea>
+          <div class="composer-actions">
+            <button id="stage-submit" type="submit">Stage Pending Approval</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

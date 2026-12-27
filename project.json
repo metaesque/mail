@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "mail",
+  "version": "1.13.31",
+  "tag_prefix": "mail-v",
+  "changelog": "mail/docs/CHANGELOG.md",
+  "lockstep_group": "metaclaw_core",
+  "single_sut_tests": true,
+  "version_targets": [],
+  "style": {
+    "module_imports": true,
+    "option_1b": true
+  }
+}

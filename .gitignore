@@ -1,0 +1,71 @@
+# Environment secrets, credentials, keys, and local overrides
+.env
+.env.*
+.env*
+*credentials*.json
+*token*.json
+*.pem
+*.key
+
+# Stray generated workspace-level indexes (canonical copies live at repo root)
+WORKSPACE_CLI.md
+WORKSPACE_INTERFACE.md
+WORKSPACE_INVENTORY.md
+
+# Quarantine and partial staging shards
+.quarantine/
+data/.quarantine/
+.partial/
+data/.partial/
+*.partial
+*.part
+*.quarantine
+
+# Shared immutable RFC822/OCR cache and extracted binary attachments
+data/rfq_uid_cache.json
+data/_uid_attachments/
+
+# Offline .eml draft staging buffers
+data/eml_drafts/
+*.eml
+
+# Legacy engine-local state, prompt staging, corpus waves, and Mode B buffers
+data/rfq_dispatch_state.json
+data/PENDING_DRAFT_PROMPT.md
+data/prompts/
+data/draft_output.json
+data/pending_corpus_sprint.json
+data/corpus_waves/
+data/NEXT_STEPS.md
+data/next_steps.json
+
+# Atomic write scratch files, previous snapshots, and editor backups
+*.prev
+*.prev.json
+*.md.tmp
+.*.md.tmp
+*.tmp
+*.bak
+
+# Python bytecode, tool caches, macOS metadata, and context bundles
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.DS_Store
+mail_bundle*.txt
+*_bundle.txt
+
+# Option-B Local Shadow & Stage-4 OPSEC Rules
+data/local
+data/local/
+
+# Stage-7B Standalone Monorepo-Parity Rules
+*_bundle_all.txt
+*_data.txt
+*_pack.txt
+*~
+.#*
+\#*#
