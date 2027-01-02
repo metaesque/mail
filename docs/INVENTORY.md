@@ -1,5 +1,5 @@
 # WORKSPACE INVENTORY: projects
-Scope: mail | Listed Files: 154 (5.61M) | Collapsed Cache Dirs: 2 (226 files)
+Scope: mail | Listed Files: 159 (5.65M) | Collapsed Cache Dirs: 2 (226 files)
 
 ## mail (5 files, 28.3K)
 - .gitignore | 1.3K 71L
@@ -8,9 +8,10 @@ Scope: mail | Listed Files: 154 (5.61M) | Collapsed Cache Dirs: 2 (226 files)
 - project.json | 293B 14L | json:dict(schema_version,name,version,+6)
 - README.md | 529B 21L
 
-## mail/bin (3 files, 13.1K)
-- dispatch_rfqs.py | 1.8K 54L | cli; fn:buildCliParser,parseCliArgs,main
+## mail/bin (4 files, 14.1K)
+- dispatch_rfqs.py | 2.0K 59L | cli; fn:buildCliParser,parseCliArgs,main
 - mail_hub.py | 828B 27L | cli; fn:main
+- mmail | 928B bin
 - run_rfq_auto.py | 10.4K 319L | cli; fn:buildParser,parseArgs,run,+1
 
 ## mail/data (4 files, 3.56M)
@@ -23,14 +24,14 @@ Scope: mail | Listed Files: 154 (5.61M) | Collapsed Cache Dirs: 2 (226 files)
 ## mail/data/prompts (0 files, 0B)
 - [cache/archive] archive/ | 14 files, 469.3K (collapsed)
 
-## mail/docs (8 files, 194.2K)
+## mail/docs (8 files, 197.6K)
 - AGENTS.md | 7.9K 114L
-- CHANGELOG.md | 12.8K 230L
+- CHANGELOG.md | 13.9K 247L
 - CLI.md | 10.4K 142L
 - DECISIONS.md | 15.2K 236L
 - DESIGN.md | 16.0K 248L
 - IMPLEMENTATION.md | 2.3K 39L
-- INTERFACE.md | 128.1K 972L
+- INTERFACE.md | 130.5K 994L
 - ROADMAP.md | 1.5K 26L
 
 ## mail/lib/python/mxy/mail (1 files, 1.5K)
@@ -46,7 +47,7 @@ Scope: mail | Listed Files: 154 (5.61M) | Collapsed Cache Dirs: 2 (226 files)
 - ProfileCatalog.py | 16.3K 443L | ✓test; cls:ProfileCatalog(8m:profilesPath,builtinProfiles,loadProfiles,getProfile,saveProfile,resolveHooks,validateOutbound,renderDraft)
 - ShardLoader.py | 17.6K 449L | ✓test; cls:ShardLoader(8m:normalizeSlug,personKey,parseRoles,filterByCategory,compileRegex,filterByRegex,parseShard,buildContacts)
 
-## mail/lib/python/mxy/mail/cli (11 files, 208.2K)
+## mail/lib/python/mxy/mail/cli (13 files, 231.9K)
 - __init__.py | 592B 21L
 - AstImportAudit.py | 14.0K 389L | ✓test; cls:AstImportAudit(10m:clearCache,parseFile,hasPackageExports,enclosingContext,scanRetiredRefs,checkImportTree,checkClassSpanTree,inspectImports,+2)
 - CyclePackager.py | 27.7K 639L | ✓test; cls:CyclePackager(12m:outputPath,inspectPrompt,resolveContext,resolveTierSpec,renderAlignmentBlock,enrichPrompt,buildAttachSpec,buildPayload,+4)
@@ -57,6 +58,8 @@ Scope: mail | Listed Files: 154 (5.61M) | Collapsed Cache Dirs: 2 (226 files)
 - OfflineHandlers.py | 10.8K 296L | ✓test; cls:OfflineHandlers(6m:printPaths,runAdd,runLog,runShow,runAck,runMigrate)
 - PackageAudit.py | 17.5K 444L | ✓test; cls:PackageAudit(10m:collectTargets,auditSubpackages,auditFlatShims,auditPart1Refs,auditPart2Refs,inspectImports,inspectClassSpans,auditSourceText,+2)
 - Parser.py | 28.7K 636L | ✓test; cls:Parser(7m:buildParser,extractRoot,extractDataDir,loadVendorEpilog,extractPosTokens,failMissingProj,parseArgs)
+- Router.py | 17.9K 453L | ✓test; cls:Router(6m:categoryTokens,resolveCategory,resolveSubcommand,formatHelp,translateArgs,run)
+- ShellRepl.py | 5.7K 150L | ✓test; cls:ShellRepl(3m:promptText,runLine,run)
 - WatchCommand.py | 10.9K 297L | ✓test; cls:WatchCommand(4m:syncCliFlags,registerCli,formatRules,dispatchCli)
 
 ## mail/lib/python/mxy/mail/core (10 files, 191.8K)
@@ -127,7 +130,7 @@ Scope: mail | Listed Files: 154 (5.61M) | Collapsed Cache Dirs: 2 (226 files)
 - TestProfileCatalog.py | 9.2K 232L | cli; cls:TestProfileCatalog(5m)
 - TestShardLoader.py | 4.5K 125L | cli; cls:TestShardLoader(4m)
 
-## mail/tests/python/mxy/mail/cli (10 files, 160.3K)
+## mail/tests/python/mxy/mail/cli (12 files, 175.5K)
 - TestAstImportAudit.py | 5.1K 130L | cli; cls:TestAstImportAudit(6m)
 - TestCyclePackager.py | 16.3K 395L | cli; cls:TestCyclePackager(8m)
 - TestCycleRunner.py | 18.3K 497L | cli; cls:TestCycleRunner(9m)
@@ -137,6 +140,8 @@ Scope: mail | Listed Files: 154 (5.61M) | Collapsed Cache Dirs: 2 (226 files)
 - TestOfflineHandlers.py | 10.4K 277L | cli; cls:TestOfflineHandlers(7m)
 - TestPackageAudit.py | 24.1K 589L | cli; cls:TestPackageAudit(11m)
 - TestParser.py | 16.2K 424L | cli; cls:TestParser(13m)
+- TestRouter.py | 9.2K 225L | cli; cls:_StubDispatcher(1m),TestRouter(11m)
+- TestShellRepl.py | 6.0K 156L | cli; cls:TestShellRepl(11m)
 - TestWatchCommand.py | 7.6K 174L | cli; cls:TestWatchCommand(6m)
 
 ## mail/tests/python/mxy/mail/core (9 files, 89.5K)

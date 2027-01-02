@@ -16,7 +16,7 @@ for _lib_dir in (COMMON_LIB_DIR, LIB_PYTHON_DIR):
     if _lib_dir.is_dir() and str(_lib_dir) not in sys.path:
         sys.path.insert(0, str(_lib_dir))
 
-from mxy.mail import cli  # Dispatcher, Parser
+from mxy.mail import cli  # Dispatcher, Parser, Router
 
 IMAP_HOST = cli.Dispatcher.IMAP_HOST
 IMAP_PORT_SSL = cli.Dispatcher.IMAP_PORT_SSL
@@ -46,8 +46,13 @@ def parseCliArgs(
 
 
 def main(raw_argv: Optional[Sequence[str]] = None) -> None:
-    """Execute project-isolated RFQ and outreach workflow via Dispatcher."""
-    cli.Dispatcher(default_root=PROJECTS_ROOT_DEFAULT).run(raw_argv)
+    """Execute categorized or legacy mail CLI workflow via Router."""
+    rc = cli.Router(
+        default_root=PROJECTS_ROOT_DEFAULT,
+        allow_empty_help=False,
+    ).run(raw_argv, exe_path=str(Path(__file__).resolve()))
+    if rc != 0:
+        sys.exit(rc)
 
 
 if __name__ == "__main__":

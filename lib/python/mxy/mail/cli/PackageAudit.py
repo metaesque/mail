@@ -79,7 +79,7 @@ class PackageAudit:
     RETIRED_PART1_CLASSES: Tuple[str, ...] = tuple(_RETIRED_PART1_MAP)
     RETIRED_PART2_CLASSES: Tuple[str, ...] = tuple(_RETIRED_PART2_MAP)
     EXPECTED_SUBPKG_FILES: int = 60
-    ALLOWED_SUBPKG_COUNTS: Tuple[int, ...] = (60, 61)
+    ALLOWED_SUBPKG_COUNTS: Tuple[int, ...] = (60, 61, 63)
     EXPECTED_SUBPKG_TESTS: int = 60
     EXPECTED_FLAT_TESTS: int = 27
     EXPECTED_BIN_SCRIPTS: int = 3

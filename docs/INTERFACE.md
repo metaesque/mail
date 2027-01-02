@@ -230,7 +230,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - runAck(cls, args: argparse.Namespace, paths: core.Paths, cfg: core.ProjectConfig, store: core.StateStore, inspector: catalog.PartyInspector, prompt_renderer: core.PromptRenderer, scoped_records: List[dict], all_records: List[dict], effective_only: Optional[str], state: dict) -> None - Mark counterparty COMPLETE_FOR_NOW or reopen and emit Output paths.
   - runMigrate(cls, args: argparse.Namespace, paths: core.Paths, cfg: core.ProjectConfig, store: core.StateStore, records: List[dict], state: dict, uid_cache: dict) -> Dict[str, Any] - Compile SHA-256-verified transcript.md files offline without IMAP.
 
-### mail/lib/python/mxy/mail/cli/PackageAudit.py (444 lines, 17,940 bytes | Test: OK (mail/tests/python/mxy/mail/cli/TestPackageAudit.py))
+### mail/lib/python/mxy/mail/cli/PackageAudit.py (444 lines, 17,944 bytes | Test: OK (mail/tests/python/mxy/mail/cli/TestPackageAudit.py))
 
 - Summary: AST import, subpackage layout, and ClassDef span auditor for mxy.mail.
 - Class PackageAudit - Audits mxy.mail subpackages, flat shims, tests, and bin CLIs via AST.
@@ -257,6 +257,28 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - extractPosTokens(cls, argv: Sequence[str]) -> List[str] - Return positional tokens while skipping values bound to known flags.
   - failMissingProj(cls, projects_root: Path, bad_subcmd: Optional[str] = None, extra_reason: str = '') -> None - Print discovered RFQ projects and exit with status 2 pre-disk.
   - parseArgs(cls, raw_argv: Optional[Sequence[str]] = None, default_root: Optional[Path] = None) -> argparse.Namespace - Validate mandatory positional project and parse all CLI flags.
+
+### mail/lib/python/mxy/mail/cli/Router.py (453 lines, 18,377 bytes | Test: OK (mail/tests/python/mxy/mail/cli/TestRouter.py))
+
+- Summary: Categorized two-level CLI router with dnd-style help and REPL dispatch.
+- WMC Imports: mxy.mail (core)
+- Class Router - Routes categorized mmail commands, dnd help, shell REPL, and legacy.
+  - __init__(self, default_root: Optional[Path] = None, dispatcher_factory: Optional[Callable[[Optional[Path]], Any]] = None, input_fn: Optional[Callable[[str], str]] = None, out: Optional[TextIO] = None, err: Optional[TextIO] = None, allow_empty_help: bool = True) -> None - Bind default workspace root, dispatcher factory, and I/O seams.
+  - categoryTokens(cls) -> Tuple[str, ...] - Return all canonical category names and short aliases.
+  - resolveCategory(cls, token: str) -> Optional[Dict[str, Any]] - Resolve a category name or alias to its specification dictionary.
+  - resolveSubcommand(cls, category: str, token: str) -> Optional[Dict[str, str]] - Resolve a subcommand name or alias inside a category.
+  - formatHelp(cls, exe_path: str = 'mmail', category: Optional[str] = None) -> str - Format canonical dnd-style help for top-level or one category.
+  - translateArgs(cls, raw_argv: Sequence[str], default_root: Optional[Path] = None) -> Dict[str, Any] - Classify raw CLI argv into help, shell, categorized, or legacy.
+  - run(self, raw_argv: Optional[Sequence[str]] = None, exe_path: Optional[str] = None) -> int - Execute categorized mmail CLI, dnd help, REPL, or legacy dispatch.
+
+### mail/lib/python/mxy/mail/cli/ShellRepl.py (150 lines, 5,847 bytes | Test: OK (mail/tests/python/mxy/mail/cli/TestShellRepl.py))
+
+- Summary: Interactive REPL shell for the categorized mmail CLI.
+- Class ShellRepl - Runs an interactive mmail shell with optional active project context.
+  - __init__(self, dispatch_fn: Callable[[List[str]], int], active_project: Optional[str] = None, input_fn: Optional[Callable[[str], str]] = None, out: Optional[TextIO] = None, err: Optional[TextIO] = None, category_tokens: Optional[Sequence[str]] = None) -> None - Bind dispatcher callback, optional active project, and I/O seams.
+  - promptText(self) -> str - Return interactive prompt reflecting any active project slug.
+  - runLine(self, raw_line: str) -> Tuple[bool, int] - Parse and execute one REPL line, returning (continue, exit_code).
+  - run(self) -> int - Run interactive input loop until exit, quit, or EOF.
 
 ### mail/lib/python/mxy/mail/cli/WatchCommand.py (297 lines, 11,183 bytes | Test: OK (mail/tests/python/mxy/mail/cli/TestWatchCommand.py))
 

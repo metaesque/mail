@@ -79,7 +79,7 @@ class TestPackageAudit(unittest.TestCase):
         self.assertEqual(auditor.EXPECTED_SUBPKG_TESTS, 60)
         self.assertEqual(auditor.EXPECTED_FLAT_SHIMS, 27)
         self.assertEqual(auditor.EXPECTED_FLAT_TESTS, 27)
-        self.assertEqual(auditor.ALLOWED_SUBPKG_COUNTS, (60, 61))
+        self.assertEqual(auditor.ALLOWED_SUBPKG_COUNTS, (60, 61, 63))
         self.assertEqual(auditor.ALLOWED_FLAT_SHIM_COUNTS, (27, 0))
         self.assertEqual(auditor.SPAN_RATCHETS, {})
         targets = self._targets

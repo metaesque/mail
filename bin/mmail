@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Zero-CWD categorized CLI entrypoint for Metaxy Mail & Stakeholder Outreach."""
+
+from pathlib import Path
+import sys
+from typing import Optional, Sequence
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SCRIPT_DIR.parent
+PROJECTS_ROOT_DEFAULT = PROJECT_ROOT.parent
+LIB_PYTHON_DIR = PROJECT_ROOT / "lib" / "python"
+COMMON_LIB_DIR = PROJECTS_ROOT_DEFAULT / "core" / "lib" / "python"
+
+for _lib_dir in (COMMON_LIB_DIR, LIB_PYTHON_DIR):
+    if _lib_dir.is_dir() and str(_lib_dir) not in sys.path:
+        sys.path.insert(0, str(_lib_dir))
+
+from mxy.mail import cli  # Router
+
+
+def main(raw_argv: Optional[Sequence[str]] = None) -> int:
+    """Execute categorized mmail CLI, dnd help, REPL, or legacy dispatch."""
+    router = cli.Router(default_root=PROJECTS_ROOT_DEFAULT)
+    return router.run(raw_argv, exe_path=str(Path(__file__).resolve()))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

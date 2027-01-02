@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "mail",
-  "version": "1.13.31",
+  "version": "1.13.32",
   "tag_prefix": "mail-v",
   "changelog": "mail/docs/CHANGELOG.md",
   "lockstep_group": "metaclaw_core",

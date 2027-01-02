@@ -228,3 +228,20 @@
   cli.Parser and cli.Dispatcher to emit standalone human-gated Mode B
   EMAIL_DRAFT JSON blocks with zero IMAP or SMTP calls and 61-class
   PackageAudit parity.
+
+## 2027-01-01 - MAIL-CLI-DND
+
+* **Categorized In-Process CLI Router:** Added mxy.mail.cli.Router (with 1:1
+  TestRouter) grouping all 18 flat mail verbs under five cohesive categories
+  with pipe-delimited aliases (inbox|in, outreach|out, calls|cal, corpus|co,
+  and security|sec), flexible -p/--project flag placement, and in-process
+  Dispatcher execution while preserving backward-compatible positional
+  project-first dispatch for Makefile targets.
+* **Canonical dnd-Style Help & Interactive REPL:** Added mxy.mail.cli.ShellRepl
+  (with 1:1 TestShellRepl) powering mmail shell|sh with optional active project
+  context, auto-injected -p project arguments, and resilient input handling.
+  Formatted mmail --help, mmail -h, mmail helpsh, and category help in the
+  column-28 aligned dnd layout with zero ASCII tree glyphs or cookbook banners.
+* **Zero-CWD Entrypoint & Legacy Delegation:** Added zero-CWD mail/bin/mmail
+  and routed mail/bin/dispatch_rfqs.py main() through cli.Router while
+  retaining all legacy module exports and helpers for existing callers.
